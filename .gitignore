@@ -1,0 +1,14 @@
+.ai/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+.env.*
+*.log
+node_modules/
+data/raw/
+.cache/
+web/dist/
