@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "catalog.parquet": {
+      "row_count": 106574,
+      "sha256": "46ef8b4655c1bc52c0017a010239a1bf034d8d46c9399b98d452883f432eb20f",
+      "size_bytes": 4040162
+    },
+    "genres.parquet": {
+      "row_count": 163,
+      "sha256": "b818d01465571cca84106b4fb87582aaa7c4634d01072c7c6372ff7a78244640",
+      "size_bytes": 3976
+    }
+  },
+  "dataset_version": "fma-rc1-2017-05-09",
+  "default_drift_windows": {
+    "compare_from": "2013-01-01",
+    "compare_to": "2016-12-31",
+    "reference_from": "2009-01-01",
+    "reference_to": "2012-12-31"
+  },
+  "row_counts": {
+    "catalog_rows": 106574,
+    "clean_rows": 106302,
+    "excluded_rows": 272,
+    "genre_rows": 163,
+    "raw_rows": 106574
+  },
+  "run_id": "baf773d1629dc02a",
+  "schema_version": "1.0.0",
+  "snapshot_date": "2017-05-09",
+  "source": {
+    "archive_sha1": "f0df49ffe5f2a6008d7dc83c6915b31835dfe733",
+    "archive_url": "https://os.unil.cloud.switch.ch/fma/fma_metadata.zip",
+    "citation_text": "Defferrard, M., Benzi, K., Vandergheynst, P., & Bresson, X. (2017). FMA: A Dataset For Music Analysis. 18th International Society for Music Information Retrieval Conference (ISMIR), arXiv:1612.01840.",
+    "citation_url": "https://arxiv.org/abs/1612.01840",
+    "code_license": "MIT (mdeff/fma repository)",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "media_included": "false (metadata only; no audio files or media links)",
+    "name": "Free Music Archive (FMA) Metadata \u2014 rc1 (2017-05-09)",
+    "repository": "https://github.com/mdeff/fma"
+  },
+  "source_verification": {
+    "archive_filename": "fma_metadata.zip",
+    "archive_sha1": "f0df49ffe5f2a6008d7dc83c6915b31835dfe733",
+    "archive_size_bytes": 358412441,
+    "members_sha1": {
+      "fma_metadata/genres.csv": "d2f3a75be03441d324ef9815d23bad33d149c831",
+      "fma_metadata/tracks.csv": "e65cfe18cbba4e37921b58ea5293c2510329de75"
+    }
+  },
+  "units": {
+    "bit_rate_kbps": "kilobits per second (kbps, converted from FMA raw bps / 1000)",
+    "comments": "cumulative comment count as of 2017-05-09 snapshot",
+    "delta_pp": "percentage points (compare_share - reference_share) * 100",
+    "duration_sec": "seconds (s)",
+    "favorites": "cumulative favorite count as of 2017-05-09 snapshot",
+    "interest": "cumulative FMA interest score as of 2017-05-09 snapshot",
+    "listens": "cumulative play count as of 2017-05-09 snapshot",
+    "release_lag_years": "years between album.date_released and track.date_created (days / 365.25)",
+    "track_tags_count": "count of tags attached to the track"
+  }
+}
