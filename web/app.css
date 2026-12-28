@@ -1,0 +1,193 @@
+:root {
+  --accent: #6242cb;
+  --accent2: #007b72;
+  --bg: #f6f6fc;
+  --line: #e3e3ef;
+  --ink: #191834;
+  --soft: #efeff7;
+  --muted: #5b607b;
+}
+:root[data-theme="dark"] {
+  --accent: #b9a4ff;
+  --accent2: #68decc;
+  --bg: #100f1d;
+  --ink: #f7f5ff;
+  --line: #35334d;
+  --surface: #1c1b2f;
+  --soft: #2d2b43;
+  --muted: #c1bfd9;
+}
+.mark {
+  background: linear-gradient(130deg, #7351e8, #4722b6);
+  color: white;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.filters {
+  padding: 16px 21px;
+}
+.filters > .field:first-child {
+  flex-grow: 1.55;
+}
+.filters > .field:has(input[type="range"]) {
+  flex-grow: 2;
+  margin: 0 8px;
+}
+.groups {
+  margin: 10px -5px 0;
+  overflow: auto;
+  max-height: 261px;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+.groups button {
+  width: 100%;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: 32% 1fr 58px;
+  text-align: left;
+  border: 0;
+  line-height: 1.2;
+  min-height: 37px;
+  font-size: 13.5px;
+}
+.groups button .mono {
+  text-align: right;
+}
+.groups .meter {
+  height: 9px;
+}
+.groups i {
+  background: var(--accent2);
+}
+.plot {
+  display: flex;
+  gap: 2%;
+  padding: 0 4px;
+  margin-bottom: 21px;
+  height: 177px;
+  background: repeating-linear-gradient(
+    to top,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+}
+.plot button {
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: end;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+.plot i {
+  flex: 1;
+  max-width: 58px;
+  min-height: 2px;
+  background: linear-gradient(to top, #7155db, #a698ed);
+  border-radius: 7px 7px 0 0;
+  opacity: 0.85;
+}
+.plot button[aria-pressed="true"] i {
+  background: var(--accent);
+  opacity: 1;
+}
+.plot small {
+  position: absolute;
+  top: calc(100% + 6px);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.readout {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 14px;
+  min-height: 28px;
+}
+.readout b {
+  font-size: 15px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+.histogram {
+  height: 145px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  margin: 36px 0 6px;
+  position: relative;
+}
+.histogram div {
+  background: var(--accent2);
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  min-height: 2px;
+}
+.histogram div span {
+  display: none;
+  position: absolute;
+  top: -27px;
+  left: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.histogram div:is(:focus, :hover) span {
+  display: block;
+}
+.histogram div:is(:focus, :hover) {
+  background: var(--accent);
+}
+td:first-child {
+  max-width: 290px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 125px;
+}
+@media (max-width: 1020px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plot {
+    height: 190px;
+  }
+}
+@media (max-width: 650px) {
+  .filters {
+    padding: 15px;
+  }
+  .filters > .field:has(input[type="range"]) {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .plot small {
+    font-size: 10px;
+    transform: rotate(-47deg);
+    top: calc(100% + 8px);
+  }
+  .readout {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .plot {
+    height: 140px;
+  }
+  .groups button {
+    font-size: 12px;
+  }
+  .filters > .field {
+    flex-basis: 130px;
+  }
+  .filters > .field:first-child {
+    flex-basis: 100%;
+  }
+  .filters > button {
+    flex: 1 1 100%;
+  }
+}

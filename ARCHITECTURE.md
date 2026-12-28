@@ -145,3 +145,7 @@ Top track metadata rows (`track_id: 42377` "Night Owl" by Broke For Free, `543,2
 - `uv run ruff check src tests` — clean lint across Python 3.11 target (`E`, `F`, `I`, `UP`, `B`, `SIM`).
 - `uv run trackflow verify` — verifies SHA-256 checksums, `raw == clean + excluded`, and subset cohort sum.
 - Determinism gate: running `uv run trackflow build` twice against cached `data/raw/fma_metadata.zip` produces identical SHA-256 digests for `catalog.parquet`, `genres.parquet`, `manifest.json`, and `evidence.json`.
+
+## Product runtime
+
+The production entry point serve.py mounts the Vite build after the API routes. The client cancels outdated requests, shows failures with a retry action and derives its downloadable tables from the response. Browser tests use a temporary loopback service. The container uses a separate Node build stage and runs the Python application as a non-root user.

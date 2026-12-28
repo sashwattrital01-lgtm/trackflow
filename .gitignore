@@ -12,3 +12,7 @@ node_modules/
 data/raw/
 .cache/
 web/dist/
+
+dist/
+test-results/
+playwright-report/

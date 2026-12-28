@@ -1,0 +1,45 @@
+name: Verify TrackFlow
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: uv sync --frozen --dev
+      - run: uv run --no-sync ruff check src tests serve.py
+      - run: uv run --no-sync pytest -v
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t trackflow .
+      - name: Verify the running container
+        run: |
+          docker run --name demo -d -p 127.0.0.1:8000:8000 trackflow
+          curl -fsS --retry 20 --retry-delay 3 --retry-all-errors http://127.0.0.1:8000/health
+          curl -fsS http://127.0.0.1:8000/ | grep -F 'TrackFlow'
+          curl -fsS http://127.0.0.1:8000/v1/summary | jq -e '.run_id | length > 0'
+      - if: failure()
+        run: docker logs demo

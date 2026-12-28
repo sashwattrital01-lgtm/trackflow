@@ -116,3 +116,7 @@ Key shifts (comparison minus reference): `Multi-Genre` `+11.08 pp` (single-top-g
 ## Ownership and Handoff
 
 Branch `feat/analytics` owns the verified analytical backend, offline CC BY 4.0 data artifacts, SQL cohorts, drift engine, typed FastAPI contract, offline test suite, and docs. The lead independently verifies results and owns the web UI, screenshots, CI, deployment, release, and parent Agent Bridge files.
+
+## Product handoff · December 2026
+
+The lead integrated the interactive client in web/ after independent checks of the analytical branch. Browser tests exercise the built client on desktop and phone against FastAPI. Use README.md for Docker, exports and startup. This supersedes preliminary notes assigning the interface to a future owner.
